@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akankemi, Owó̩n Mi 🍅</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#241016;
+    --wine:#5C1A2B;
+    --wine-deep:#3B0F1C;
+    --blush:#E7B8B0;
+    --gold:#C7A050;
+    --gold-soft:#E3CE9B;
+    --cream:#F6EEDF;
+    --sage:#7C8B5D;
+    --paper-shadow: 0 18px 40px -12px rgba(20,6,10,0.55);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'EB Garamond', serif;
+    overflow-x:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  ::selection{ background:var(--gold); color:var(--wine-deep); }
+
+  .eyebrow{
+    font-family:'Jost', sans-serif;
+    font-size:0.72rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    display:inline-block;
+    margin-bottom:14px;
+  }
+
+  h1,h2,h3{ font-family:'Cormorant Garamond', serif; font-weight:500; margin:0; }
+
+  a{ color:inherit; }
+
+  /* ---------- grain overlay ---------- */
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:999;
+    opacity:0.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ================= HERO ================= */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    align-items:flex-end;
+    background:
+      linear-gradient(180deg, rgba(36,16,22,0.15) 0%, rgba(36,16,22,0.55) 55%, var(--ink) 96%),
+      radial-gradient(120% 90% at 50% 0%, var(--wine) 0%, var(--wine-deep) 45%, var(--ink) 100%);
+    overflow:hidden;
+  }
+  .hero-photo{
+    position:absolute; inset:0;
+    display:flex; justify-content:center;
+  }
+  .hero-photo img{
+    height:100%;
+    width:auto;
+    max-width:none;
+    object-fit:cover;
+    filter:grayscale(35%) contrast(1.05) brightness(0.62) sepia(8%);
+    opacity:0.85;
+  }
+  .hero-veil{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(36,16,22,0.35) 0%, rgba(59,15,28,0.35) 40%, var(--ink) 100%);
+  }
+  .hero-content{
+    position:relative; z-index:2;
+    width:100%;
+    padding: 0 clamp(24px,7vw,90px) clamp(48px,8vh,90px);
+    text-align:center;
+  }
+  .hero-mark{
+    font-family:'Jost',sans-serif;
+    font-size:0.7rem;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--blush);
+    margin-bottom:22px;
+  }
+  .hero-title{
+    font-size: clamp(2.6rem, 8vw, 5.6rem);
+    font-style:italic;
+    line-height:1.02;
+    color:var(--cream);
+    text-shadow: 0 4px 30px rgba(0,0,0,0.4);
+  }
+  .hero-title .amp{ color:var(--gold); font-style:normal; padding:0 0.15em; }
+  .hero-sub{
+    margin-top:20px;
+    font-size:clamp(1rem, 2vw, 1.25rem);
+    color:var(--gold-soft);
+    font-style:italic;
+    letter-spacing:0.02em;
+  }
+  .hero-date{
+    margin-top:34px;
+    display:inline-flex; align-items:center; gap:14px;
+    font-family:'Jost',sans-serif;
+    font-size:0.75rem;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    color:var(--cream);
+    opacity:0.85;
+  }
+  .hero-date .line{ width:36px; height:1px; background:var(--gold); display:inline-block; }
+  .scroll-cue{
+    position:absolute; bottom:26px; left:50%; transform:translateX(-50%);
+    z-index:2;
+    width:1px; height:46px;
+    background:linear-gradient(to bottom, transparent, var(--gold-soft));
+    animation:scrollcue 2.2s ease-in-out infinite;
+  }
+  @keyframes scrollcue{
+    0%,100%{ opacity:0.25; }
+    50%{ opacity:0.9; }
+  }
+
+  /* ================= SECTION shared ================= */
+  section{ position:relative; padding: clamp(70px,10vh,140px) clamp(20px,6vw,90px); }
+  .section-head{ text-align:center; max-width:640px; margin:0 auto 56px; }
+  .section-head h2{ font-size:clamp(2rem,4.4vw,3rem); font-style:italic; color:var(--cream); }
+  .section-head p{ margin-top:14px; font-size:1.05rem; color:var(--blush); opacity:0.9; }
+
+  .divider{
+    display:flex; align-items:center; justify-content:center; gap:16px;
+    margin: 6px auto 0; color:var(--gold);
+  }
+  .divider .line{ width:64px; height:1px; background:linear-gradient(to right, transparent, var(--gold), transparent); }
+
+  /* ================= LETTER / ORIGIN ================= */
+  .letter-wrap{
+    background: radial-gradient(120% 100% at 50% 0%, var(--wine-deep), var(--ink) 70%);
+  }
+  .letter{
+    max-width:680px; margin:0 auto;
+    background: linear-gradient(180deg, #FBF6EA, var(--cream));
+    color:#3A2418;
+    border-radius:2px;
+    padding: clamp(32px,5vw,56px) clamp(28px,6vw,64px);
+    box-shadow: var(--paper-shadow);
+    position:relative;
+    transform:rotate(-0.6deg);
+  }
+  .letter::before{
+    content:"";
+    position:absolute; top:14px; left:50%; transform:translateX(-50%) rotate(-3deg);
+    width:78px; height:26px;
+    background: linear-gradient(180deg, rgba(199,160,80,0.55), rgba(199,160,80,0.28));
+    box-shadow: 0 3px 6px rgba(0,0,0,0.25);
+  }
+  .letter .to{ font-family:'Jost',sans-serif; letter-spacing:0.12em; text-transform:uppercase; font-size:0.72rem; color:var(--wine); margin-bottom:18px;}
+  .letter p{ font-size:1.18rem; line-height:1.75; margin:0 0 18px; font-style:italic; }
+  .letter .sign{ text-align:right; font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:var(--wine); font-style:italic; margin-top:24px; }
+  .letter .sign span{ display:block; font-family:'Jost',sans-serif; font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:#8a7355; font-style:normal; margin-top:4px;}
+
+  /* ================= NICKNAME NOTES ================= */
+  .notes-wrap{ background:var(--ink); }
+  .notes-board{
+    max-width:1000px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:34px 24px;
+    padding-top:10px;
+  }
+  @media (max-width:760px){ .notes-board{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:480px){ .notes-board{ grid-template-columns:1fr; max-width:340px; } }
+
+  .heart-note{
+    position:relative;
+    background: linear-gradient(160deg,#F9C7CA,#F2A6AC);
+    color:#5A1420;
+    padding: 30px 22px;
+    min-height:150px;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    clip-path: path('M75,26 C75,10 55,0 40,12 C25,0 5,10 5,26 C5,46 40,70 40,70 C40,70 75,46 75,26 Z');
+    width:150px; height:150px; margin:0 auto;
+    font-family:'Cormorant Garamond',serif;
+    font-size:1rem;
+    font-weight:500;
+    box-shadow: 0 12px 22px -8px rgba(0,0,0,0.55);
+  }
+  .heart-note span{ transform:translateY(4px); }
+  .note-card{ display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .note-card:nth-child(odd) .heart-note{ transform:rotate(-6deg); }
+  .note-card:nth-child(even) .heart-note{ transform:rotate(5deg); }
+  .note-pin{ width:9px; height:9px; border-radius:50%; background:var(--gold); box-shadow:0 2px 5px rgba(0,0,0,0.5); margin-top:-6px; }
+  .note-label{ font-family:'Jost',sans-serif; font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--blush); opacity:0.75; }
+
+  /* ================= TIMELINE ================= */
+  .timeline-wrap{ background: linear-gradient(180deg, var(--ink), var(--wine-deep) 60%, var(--ink)); }
+  .timeline{ max-width:760px; margin:0 auto; position:relative; }
+  .timeline::before{
+    content:""; position:absolute; left:20px; top:6px; bottom:6px; width:1px;
+    background:linear-gradient(to bottom, transparent, var(--gold), transparent);
+  }
+  @media (min-width:640px){ .timeline::before{ left:50%; transform:translateX(-50%);} }
+
+  .t-item{ position:relative; padding:0 0 56px 56px; }
+  @media (min-width:640px){
+    .t-item{ width:50%; padding:0 0 64px 0; }
+    .t-item:nth-child(odd){ margin-left:0; padding-right:56px; text-align:right; }
+    .t-item:nth-child(even){ margin-left:50%; padding-left:56px; text-align:left; }
+  }
+  .t-dot{
+    position:absolute; left:14px; top:4px; width:13px; height:13px; border-radius:50%;
+    background:var(--gold); box-shadow:0 0 0 5px rgba(199,160,80,0.16);
+  }
+  @media (min-width:640px){
+    .t-item:nth-child(odd) .t-dot{ left:auto; right:-6.5px; }
+    .t-item:nth-child(even) .t-dot{ left:-6.5px; }
+  }
+  .t-date{ font-family:'Jost',sans-serif; font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold-soft); margin-bottom:8px; display:block; }
+  .t-item h3{ font-size:1.5rem; font-style:italic; color:var(--cream); margin-bottom:8px; }
+  .t-item p{ color:var(--blush); font-size:1.02rem; line-height:1.65; opacity:0.92; margin:0; }
+
+  /* ================= GALLERY / SCRAPBOOK ================= */
+  .gallery-wrap{ background:var(--ink); }
+  .corkboard{
+    max-width:1180px; margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:34px 22px;
+    padding: 20px 0 10px;
+  }
+  @media (max-width:900px){ .corkboard{ grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:480px){ .corkboard{ grid-template-columns:1fr; max-width:320px;} }
+
+  .polaroid{
+    background:var(--cream);
+    padding:12px 12px 46px;
+    box-shadow: var(--paper-shadow);
+    position:relative;
+    cursor:pointer;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .polaroid:hover, .polaroid:focus-visible{ transform: translateY(-6px) rotate(0deg) !important; box-shadow: 0 24px 48px -14px rgba(0,0,0,0.6); z-index:5; }
+  .polaroid img{ width:100%; height:190px; object-fit:cover; display:block; filter:saturate(0.92) contrast(1.02); }
+  .polaroid figcaption{
+    position:absolute; bottom:12px; left:0; right:0; text-align:center;
+    font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--wine); font-size:0.98rem; padding:0 10px;
+  }
+  .polaroid .tape{
+    position:absolute; top:-10px; left:50%; transform:translateX(-50%) rotate(-2deg);
+    width:64px; height:22px; background:rgba(231,184,176,0.55); box-shadow:0 2px 4px rgba(0,0,0,0.2);
+  }
+  .corkboard .polaroid:nth-child(1){ transform:rotate(-4deg); }
+  .corkboard .polaroid:nth-child(2){ transform:rotate(3deg); }
+  .corkboard .polaroid:nth-child(3){ transform:rotate(-2deg); }
+  .corkboard .polaroid:nth-child(4){ transform:rotate(5deg); }
+  .corkboard .polaroid:nth-child(5){ transform:rotate(2deg); }
+  .corkboard .polaroid:nth-child(6){ transform:rotate(-5deg); }
+  .corkboard .polaroid:nth-child(7){ transform:rotate(4deg); }
+  .corkboard .polaroid:nth-child(8){ transform:rotate(-3deg); }
+  .corkboard .polaroid:nth-child(9){ transform:rotate(2deg); }
+  .corkboard .polaroid:nth-child(10){ transform:rotate(-4deg); }
+
+  /* lightbox */
+  .lightbox{
+    position:fixed; inset:0; background:rgba(15,5,9,0.92); z-index:1000;
+    display:none; align-items:center; justify-content:center; padding:30px;
+  }
+  .lightbox.open{ display:flex; }
+  .lightbox img{ max-width:min(94vw,560px); max-height:86vh; box-shadow:0 30px 70px rgba(0,0,0,0.6); border:8px solid var(--cream); }
+  .lightbox-close{
+    position:absolute; top:22px; right:26px; color:var(--cream); font-family:'Jost',sans-serif;
+    font-size:0.85rem; letter-spacing:0.15em; text-transform:uppercase; cursor:pointer;
+    border:1px solid var(--gold); padding:8px 16px; background:transparent;
+  }
+  .lightbox-close:hover{ background:var(--gold); color:var(--ink); }
+
+  /* ================= CLOSING ================= */
+  .closing{
+    background: radial-gradient(120% 100% at 50% 100%, var(--wine), var(--wine-deep) 55%, var(--ink) 100%);
+    text-align:center;
+    padding-bottom: clamp(90px,12vh,140px);
+  }
+  .closing h2{ font-size:clamp(2.2rem,5vw,3.4rem); font-style:italic; color:var(--cream); max-width:720px; margin:0 auto; line-height:1.2; }
+  .closing .grow{ color:var(--gold); }
+  .closing-names{
+    margin-top:40px;
+    font-family:'Jost',sans-serif; letter-spacing:0.3em; text-transform:uppercase; font-size:0.78rem; color:var(--blush);
+  }
+  .closing-heart{ margin-top:26px; font-size:1.6rem; color:var(--gold); }
+
+  footer{
+    text-align:center; padding:26px; font-family:'Jost',sans-serif; font-size:0.68rem; letter-spacing:0.15em;
+    color:rgba(246,238,223,0.35); background:var(--ink);
+  }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity 0.9s ease, transform 0.9s ease; }
+  .reveal.visible{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-photo"><img src="images/1001290985.jpg" alt="Our hands together"></div>
+  <div class="hero-veil"></div>
+  <div class="hero-content">
+    <div class="hero-mark">a small archive of us</div>
+    <h1 class="hero-title">Tomato <span class="amp">&amp;</span> Potato</h1>
+    <p class="hero-sub">Akankemi, owó̩n mi — this one's yours.</p>
+    <div class="hero-date"><span class="line"></span> Since January 19th <span class="line"></span></div>
+  </div>
+  <div class="scroll-cue"></div>
+</section>
+
+<!-- ================= THE LETTER ================= -->
+<section class="letter-wrap">
+  <div class="section-head reveal">
+    <span class="eyebrow">Where it started</span>
+    <h2>The morning I asked</h2>
+    <div class="divider"><span class="line"></span>🍅<span class="line"></span></div>
+  </div>
+  <div class="letter reveal">
+    <div class="to">To Akankemi</div>
+    <p>Somewhere between our conversations and the quiet moments we shared, you became someone I looked forward to every single day — the calm in my noise, the warmth I didn't know I was missing.</p>
+    <p>I wasn't rushing anything or asking for perfect. I just wanted to be honest: I wanted to walk this road with you, hand in hand, and see where our hearts would take us.</p>
+    <p>So I asked. And whatever you felt, I promised to respect it completely — because you had always, quietly, been exactly you. And that was more than enough.</p>
+    <div class="sign">Emmanuel <span>later known as Potato 🍅</span></div>
+  </div>
+</section>
+
+<!-- ================= NICKNAMES ================= -->
+<section class="notes-wrap">
+  <div class="section-head reveal">
+    <span class="eyebrow">Little language, just ours</span>
+    <h2>What we call each other</h2>
+    <div class="divider"><span class="line"></span>♡<span class="line"></span></div>
+  </div>
+  <div class="notes-board reveal">
+    <div class="note-card">
+      <div class="heart-note"><span>Potato</span></div>
+      <div class="note-pin"></div>
+      <div class="note-label">what she calls him</div>
+    </div>
+    <div class="note-card">
+      <div class="heart-note"><span>Tomato</span></div>
+      <div class="note-pin"></div>
+      <div class="note-label">what he calls her</div>
+    </div>
+    <div class="note-card">
+      <div class="heart-note"><span>Owó̩n Mi</span></div>
+      <div class="note-pin"></div>
+      <div class="note-label">"my own" — Yoruba</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIMELINE ================= -->
+<section class="timeline-wrap">
+  <div class="section-head reveal">
+    <span class="eyebrow">Our story so far</span>
+    <h2>From strangers, to forever</h2>
+    <div class="divider"><span class="line"></span>❦<span class="line"></span></div>
+  </div>
+  <div class="timeline">
+    <div class="t-item reveal">
+      <span class="t-dot"></span>
+      <span class="t-date">5+ years ago</span>
+      <h3>Two strangers, one field</h3>
+      <p>An interschool sports competition, a crowd of people who meant nothing to each other yet — and somewhere in it, the two of us crossed paths for the very first time.</p>
+    </div>
+    <div class="t-item reveal">
+      <span class="t-dot"></span>
+      <span class="t-date">Not long after</span>
+      <h3>A friend request, on Facebook</h3>
+      <p>Strangers no more. A small "add friend" that quietly became the start of something that would outlast every trend on that app.</p>
+    </div>
+    <div class="t-item reveal">
+      <span class="t-dot"></span>
+      <span class="t-date">Five years, and counting</span>
+      <h3>Best friends first</h3>
+      <p>Long before the love letters, we were just two people who always had each other's back — through school, through seasons, through everything in between.</p>
+    </div>
+    <div class="t-item reveal">
+      <span class="t-dot"></span>
+      <span class="t-date">January 19</span>
+      <h3>Yes, mama</h3>
+      <p>A promise, simply put: through thick and thin, together forever, darling.</p>
+    </div>
+    <div class="t-item reveal">
+      <span class="t-dot"></span>
+      <span class="t-date">Not long after</span>
+      <h3>The nicknames arrive</h3>
+      <p>A name found in a Korean movie, tried out loud, and kept forever: Tomato and Potato.</p>
+    </div>
+    <div class="t-item reveal">
+      <span class="t-dot"></span>
+      <span class="t-date">Late one night</span>
+      <h3>The first "I love you"</h3>
+      <p>Said quietly, meant completely — and a heart that raced for the very first time hearing it back.</p>
+    </div>
+    <div class="t-item reveal">
+      <span class="t-dot"></span>
+      <span class="t-date">Every morning since</span>
+      <h3>Good morning, babe</h3>
+      <p>Long messages before the sun is fully up, calling her the best reason to smile before the day even starts.</p>
+    </div>
+    <div class="t-item reveal">
+      <span class="t-dot"></span>
+      <span class="t-date">Some days</span>
+      <h3>Small storms, quick sun</h3>
+      <p>A quiet "I'm angry," an honest "I'm sorry," and always, always, finding their way back to each other.</p>
+    </div>
+    <div class="t-item reveal">
+      <span class="t-dot"></span>
+      <span class="t-date">Always</span>
+      <h3>24 hours, no distractions</h3>
+      <p>A daydream they keep returning to — just the two of them, no phones, no outside world. Very soon.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="gallery-wrap">
+  <div class="section-head reveal">
+    <span class="eyebrow">Pinned up, kept safe</span>
+    <h2>A little scrapbook</h2>
+    <div class="divider"><span class="line"></span>✦<span class="line"></span></div>
+  </div>
+  <div class="corkboard reveal">
+    <figure class="polaroid" tabindex="0" data-full="images/1001133255.jpg"><div class="tape"></div><img src="images/1001133255.jpg" alt="The morning he asked"><figcaption>the ask</figcaption></figure>
+    <figure class="polaroid" tabindex="0" data-full="images/1001133256.jpg"><div class="tape"></div><img src="images/1001133256.jpg" alt="Together forever, darling"><figcaption>forever, darling</figcaption></figure>
+    <figure class="polaroid" tabindex="0" data-full="images/1001321073.jpg"><div class="tape"></div><img src="images/1001321073.jpg" alt="The nicknames"><figcaption>tomato & potato</figcaption></figure>
+    <figure class="polaroid" tabindex="0" data-full="images/1001290985.jpg"><div class="tape"></div><img src="images/1001290985.jpg" alt="Hands together"><figcaption>today...</figcaption></figure>
+    <figure class="polaroid" tabindex="0" data-full="images/1001133260.jpg"><div class="tape"></div><img src="images/1001133260.jpg" alt="I love you"><figcaption>the first time</figcaption></figure>
+    <figure class="polaroid" tabindex="0" data-full="images/1001321071.jpg"><div class="tape"></div><img src="images/1001321071.jpg" alt="Good morning babe"><figcaption>good morning, babe</figcaption></figure>
+    <figure class="polaroid" tabindex="0" data-full="images/1001321074.jpg"><div class="tape"></div><img src="images/1001321074.jpg" alt="Sorry mama"><figcaption>sorry, mama</figcaption></figure>
+    <figure class="polaroid" tabindex="0" data-full="images/1001321072.jpg"><div class="tape"></div><img src="images/1001321072.jpg" alt="24 hours together"><figcaption>24 hours, no phones</figcaption></figure>
+    <figure class="polaroid" tabindex="0" data-full="images/1001321075.jpg"><div class="tape"></div><img src="images/1001321075.jpg" alt="Bby is unfair"><figcaption>bby is unfair ooo</figcaption></figure>
+    <figure class="polaroid" tabindex="0" data-full="images/1001055690.jpg"><div class="tape"></div><img src="images/1001055690.jpg" alt="Teasing"><figcaption>pimpimpom 😂</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= CLOSING ================= -->
+<section class="closing">
+  <h2 class="reveal">Whatever we do, wherever we are — <span class="grow">no phones, no distractions, just our little world.</span></h2>
+  <div class="closing-heart reveal">♡</div>
+  <div class="closing-names reveal">Your Potato · Always</div>
+</section>
+
+<footer>made quietly, kept just for you — akankemi &amp; emmanuel</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">Close</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold:0.15 });
+  revealEls.forEach(el=>io.observe(el));
+
+  // lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('.polaroid').forEach(p=>{
+    const open = ()=>{ lightboxImg.src = p.getAttribute('data-full'); lightbox.classList.add('open'); };
+    p.addEventListener('click', open);
+    p.addEventListener('keypress', (e)=>{ if(e.key==='Enter') open(); });
+  });
+  const closeLightbox = ()=> lightbox.classList.remove('open');
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e)=>{ if(e.target===lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeLightbox(); });
+</script>
+
+</body>
+</html>
